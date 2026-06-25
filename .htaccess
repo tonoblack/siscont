@@ -1,0 +1,18 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /siscont/
+
+    # Deixa passar arquivos e diretórios físicos
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Tudo vai para o index.php na raiz
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Bloqueia acesso direto a pastas sensíveis
+<FilesMatch "\.(sql|log|env)$">
+    Require all denied
+</FilesMatch>
